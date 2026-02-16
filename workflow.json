@@ -1,0 +1,61 @@
+{
+  "workflow_name": "ArchReview Hub",
+  "workflow_description": "An agentic app for solutions architects that automates architecture review workflows, analyzes GitHub issues/PRs, identifies architectural risks, and provides actionable insights.",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Architecture Review Input",
+      "nodeCategory": "input",
+      "description": "User submits an architecture review request, GitHub issue/PR description, or design document for analysis"
+    },
+    {
+      "id": "archreview_agent",
+      "type": "Agent",
+      "label": "ArchReview Hub Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69933b0a018dc5426a17aafe",
+      "description": "Expert solutions architect agent that performs architecture reviews, identifies risks and anti-patterns, and provides actionable recommendations",
+      "model": "openai/gpt-4.1",
+      "provider_id": "openai",
+      "temperature": 0.3,
+      "top_p": 0.9
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Review Results",
+      "nodeCategory": "end",
+      "description": "Displays architecture review findings, health score, risk assessment, and prioritized recommendations"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "archreview_agent"
+    },
+    {
+      "source": "archreview_agent",
+      "target": "output_node"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "69933b0a018dc5426a17aafe",
+      "name": "ArchReview Hub Agent",
+      "description": "An AI agent for solutions architects that performs architecture reviews, analyzes GitHub issues/PRs, identifies architectural risks, provides improvement recommendations, and generates review summaries",
+      "role": "Expert Solutions Architect and Architecture Reviewer",
+      "goal": "Analyze architecture designs, review code patterns, identify risks and anti-patterns, aggregate feedback from GitHub issues/PRs, and provide actionable architecture improvement recommendations",
+      "model": "openai/gpt-4.1",
+      "provider_id": "openai",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "agent_type": "json",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      }
+    }
+  ]
+}

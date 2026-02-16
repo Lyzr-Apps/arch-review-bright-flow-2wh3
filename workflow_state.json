@@ -1,0 +1,23 @@
+{
+  "app_name": "ArchReview Hub",
+  "agents": {
+    "archreview_agent": {
+      "agent_id": "69933b0a018dc5426a17aafe",
+      "name": "ArchReview Hub Agent",
+      "agent_type": "json",
+      "accessor": "result",
+      "model": "openai/gpt-4.1",
+      "provider_id": "openai",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false,
+      "has_knowledge_base": false
+    }
+  },
+  "workflow_edges": [
+    { "source": "input_node", "target": "archreview_agent" },
+    { "source": "archreview_agent", "target": "output_node" }
+  ]
+}

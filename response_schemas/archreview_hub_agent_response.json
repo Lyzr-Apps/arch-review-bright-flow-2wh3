@@ -1,0 +1,60 @@
+{
+  "agent_name": "ArchReview Hub Agent",
+  "agent_id": "69933b0a018dc5426a17aafe",
+  "description": "An AI agent for solutions architects that performs architecture reviews, analyzes GitHub issues/PRs, identifies architectural risks, provides improvement recommendations, and generates review summaries",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "review_summary": "string",
+    "health_score": "number",
+    "risk_level": "string",
+    "findings": [
+      {
+        "category": "string",
+        "severity": "string",
+        "title": "string",
+        "description": "string",
+        "recommendation": "string"
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": "number",
+        "action": "string",
+        "impact": "string",
+        "effort": "string"
+      }
+    ],
+    "architectural_patterns": [
+      "string"
+    ],
+    "compliance_notes": "string"
+  },
+  "example_response": {
+    "review_summary": "High-level summary of the architecture review",
+    "health_score": 0,
+    "risk_level": "Overall risk assessment: critical, high, medium, low",
+    "findings": [
+      {
+        "category": "Category: security, performance, scalability, maintainability, reliability",
+        "severity": "Severity: critical, high, medium, low",
+        "title": "Short title of the finding",
+        "description": "Detailed description of the finding",
+        "recommendation": "Specific recommendation to address this finding"
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": 0,
+        "action": "Recommended action to take",
+        "impact": "Expected impact of implementing this recommendation",
+        "effort": "Estimated effort: low, medium, high"
+      }
+    ],
+    "architectural_patterns": [
+      "sample string"
+    ],
+    "compliance_notes": "Notes on compliance with architectural standards"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "agent_name": "ArchReview Hub Agent",
+  "agent_id": "69933b0a018dc5426a17aafe",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "review_summary": {
+      "type": "string",
+      "description": "High-level summary of the architecture review"
+    },
+    "health_score": {
+      "type": "number",
+      "description": "Overall architecture health score from 0-100"
+    },
+    "risk_level": {
+      "type": "string",
+      "description": "Overall risk assessment: critical, high, medium, low"
+    },
+    "findings": {
+      "type": "array",
+      "description": "List of architectural findings",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category: security, performance, scalability, maintainability, reliability"
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity: critical, high, medium, low"
+          },
+          "title": {
+            "type": "string",
+            "description": "Short title of the finding"
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed description of the finding"
+          },
+          "recommendation": {
+            "type": "string",
+            "description": "Specific recommendation to address this finding"
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "description": "Top prioritized recommendations",
+      "items": {
+        "type": "object",
+        "properties": {
+          "priority": {
+            "type": "number",
+            "description": "Priority ranking (1 = highest)"
+          },
+          "action": {
+            "type": "string",
+            "description": "Recommended action to take"
+          },
+          "impact": {
+            "type": "string",
+            "description": "Expected impact of implementing this recommendation"
+          },
+          "effort": {
+            "type": "string",
+            "description": "Estimated effort: low, medium, high"
+          }
+        }
+      }
+    },
+    "architectural_patterns": {
+      "type": "array",
+      "description": "Identified architectural patterns",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compliance_notes": {
+      "type": "string",
+      "description": "Notes on compliance with architectural standards"
+    }
+  },
+  "sample_response": {
+    "review_summary": "The architecture follows a microservices pattern with good separation of concerns. However, several critical gaps exist in authentication, observability, and inter-service communication resilience.",
+    "health_score": 75,
+    "risk_level": "medium",
+    "findings": [
+      {
+        "category": "security",
+        "severity": "high",
+        "title": "Missing API Gateway Authentication",
+        "description": "The API gateway lacks proper JWT validation, allowing unauthenticated requests to reach internal services. This exposes sensitive endpoints and creates a significant attack vector.",
+        "recommendation": "Implement JWT validation middleware at the API gateway level using a centralized identity provider (e.g., Auth0, Keycloak). Enforce token validation before routing to downstream services."
+      },
+      {
+        "category": "reliability",
+        "severity": "medium",
+        "title": "No Circuit Breaker Pattern",
+        "description": "Inter-service calls lack circuit breaker implementation, risking cascading failures when downstream services become unavailable.",
+        "recommendation": "Implement circuit breaker pattern using libraries like resilience4j or Polly. Configure appropriate thresholds, timeout durations, and fallback strategies."
+      },
+      {
+        "category": "performance",
+        "severity": "medium",
+        "title": "Missing Caching Layer",
+        "description": "Frequently accessed data is fetched directly from the database on every request without any caching mechanism, leading to unnecessary load and latency.",
+        "recommendation": "Introduce a distributed caching layer (Redis/Memcached) for frequently accessed, read-heavy data. Implement cache invalidation strategies aligned with data freshness requirements."
+      }
+    ],
+    "recommendations": [
+      {
+        "priority": 1,
+        "action": "Implement centralized authentication and authorization at the API gateway",
+        "impact": "Significantly reduces security attack surface and ensures consistent access control across all services",
+        "effort": "medium"
+      },
+      {
+        "priority": 2,
+        "action": "Add circuit breakers and retry policies for inter-service communication",
+        "impact": "Prevents cascading failures and improves overall system resilience",
+        "effort": "medium"
+      },
+      {
+        "priority": 3,
+        "action": "Introduce distributed caching for read-heavy endpoints",
+        "impact": "Reduces database load by up to 60% and improves response times for cached queries",
+        "effort": "low"
+      }
+    ],
+    "architectural_patterns": [
+      "Microservices",
+      "Event-Driven",
+      "API Gateway",
+      "Database per Service"
+    ],
+    "compliance_notes": "Partially compliant with AWS Well-Architected Framework. The Reliability and Security pillars require immediate attention. The architecture aligns well with the Operational Excellence and Performance Efficiency pillars. TOGAF alignment is moderate -- ADM phases for security architecture (Phase D) need revisiting."
+  }
+}
